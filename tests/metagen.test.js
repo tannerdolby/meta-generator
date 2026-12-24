@@ -541,6 +541,28 @@ describe('metagen unit tests', () => {
       ])
     });
 
+    it('custom tags with empty or invalid attrs', () => {
+      expect(metagen({
+        custom: [
+          { tag: 'p', text: 'No attrs' },
+          { tag: 'span', text: 'Empty attrs', attrs: {} },
+          { tag: 'div', text: 'Null attrs', attrs: null },
+          { tag: 'section', text: 'Invalid attrs', attrs: 'invalid' },
+        ]
+      })).toEqual([
+        '<meta charset="utf-8">',
+        '<meta http-equiv="X-UA-Compatible" content="IE=edge">',
+        '<meta name="viewport" content="width=device-width, initial-scale=1">',
+        '<meta property="og:type" content="website">',
+        '<meta property="og:locale" content="en_US">',
+        '<meta name="twitter:card" content="summary">',
+        '<p>No attrs</p>',
+        '<span>Empty attrs</span>',
+        '<div>Null attrs</div>',
+        '<section>Invalid attrs</section>',
+      ])
+    });
+
     it('minified', () => {
       expect(metagen({
         title: 'foo',
