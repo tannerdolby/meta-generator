@@ -96,11 +96,20 @@ metagen({
 });
 ```
 
-This generates:
+The custom entries are appended after the standard metadata, so the complete
+output includes:
 
-```html
-<p class="example">Hello</p>
-<custom-element foo="bar" />
+```js
+[
+  '<meta charset="utf-8">',
+  '<meta http-equiv="X-UA-Compatible" content="IE=edge">',
+  '<meta name="viewport" content="width=device-width, initial-scale=1">',
+  '<meta property="og:type" content="website">',
+  '<meta property="og:locale" content="en_US">',
+  '<meta name="twitter:card" content="summary">',
+  '<p class="example">Hello</p>',
+  '<custom-element foo="bar" />',
+]
 ```
 
 ## Examples
