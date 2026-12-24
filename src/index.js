@@ -17,17 +17,12 @@ module.exports = (data) => {
   }
 
   const metadata = {
-    charset: getTag('meta', null, {
-      charset: data.charset || 'utf-8',
-    }),
-    'http-equiv': getTag('meta', null, {
-      'http-equiv': 'X-UA-Compatible',
-      content: 'IE=edge',
-    }),
+    charset: getTag('meta', { attributes: { charset: data.charset || 'utf-8' } }),
+    'http-equiv': getTag('meta', { attributes: { 'http-equiv': 'X-UA-Compatible', content: 'IE=edge' } }),
     'viewport': data.viewport || 'width=device-width, initial-scale=1',
     'title': data.title && [
-      getTag('title', data.title),
-      getTag('meta', null, {name: 'title', content: data.title})
+      getTag('title', { textContent: data.title }),
+      getTag('meta', { attributes: { name: 'title', content: data.title } })
     ].flat(),
     'dns': handleDnsResolution(data.preconnect, data.dns_prefetch),
     'author': data.name,
@@ -79,16 +74,23 @@ module.exports = (data) => {
   let canonical, customTags = '';
 
   if (data.url) {
-    canonical = getTag('link', null, {
-      rel: 'canonical',
-      href: data.url,
+    canonical = getTag('link', {
+      attributes: {
+        rel: 'canonical',
+        href: data.url,
+      }
     });
   }
 
   if (data.custom) {
     customTags = data.custom
       .map((item) => {
-        return getTag(item.tag, item.text, item.attrs, item.selfClosing || false);
+        return getTag(item.tag, {
+          textContent: item.text,
+          attributes: item.attrs,
+          selfClosing: item.selfClosing || false,
+          trailingSlash: item.trailingSlash || false,
+        });
       })
   }
 

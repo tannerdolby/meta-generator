@@ -518,6 +518,29 @@ describe('metagen unit tests', () => {
       ])
     });
 
+    it('custom text, self-closing, and trailing slash tags', () => {
+      expect(metagen({
+        custom: [
+          { tag: 'p', text: 'Hello', attrs: { class: 'example' } },
+          {
+            tag: 'custom-element',
+            attrs: { foo: 'bar' },
+            selfClosing: true,
+            trailingSlash: true,
+          },
+        ]
+      })).toEqual([
+        '<meta charset="utf-8">',
+        '<meta http-equiv="X-UA-Compatible" content="IE=edge">',
+        '<meta name="viewport" content="width=device-width, initial-scale=1">',
+        '<meta property="og:type" content="website">',
+        '<meta property="og:locale" content="en_US">',
+        '<meta name="twitter:card" content="summary">',
+        '<p class="example">Hello</p>',
+        '<custom-element foo="bar" />',
+      ])
+    });
+
     it('minified', () => {
       expect(metagen({
         title: 'foo',

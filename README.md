@@ -72,6 +72,37 @@ which returns array of `<meta>` tags and other document metadata:
 ]
 ```
 
+## Custom tags
+
+Use `custom` to add custom elements after the generated metadata. Each item
+supports `tag`, `text`, `attrs`, `selfClosing`, and `trailingSlash`.
+`trailingSlash` only affects output when `selfClosing` is `true`.
+
+```js
+metagen({
+  custom: [
+    {
+      tag: 'p',
+      text: 'Hello',
+      attrs: { class: 'example' },
+    },
+    {
+      tag: 'custom-element',
+      attrs: { foo: 'bar' },
+      selfClosing: true,
+      trailingSlash: true,
+    },
+  ],
+});
+```
+
+This generates:
+
+```html
+<p class="example">Hello</p>
+<custom-element foo="bar" />
+```
+
 ## Examples
 - [11ty](https://github.com/tannerdolby/eleventy-plugin-metagen)
 - [React](https://metagendocs.netlify.app/docs/react/intro)
